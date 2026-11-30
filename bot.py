@@ -47,10 +47,10 @@ POST_STYLE = "karte"
 # Black Friday Weeks: orange Umrandung um die Karte.
 # Aus- und anschalten: True = mit grünem Rahmen, False = normaler grauer Rand
 BLACK_FRIDAY_RAND = True
-RAND_FARBE = "#0b3d2e"   # Farbe des Rahmens (dasselbe Dunkelgrün wie das Schild); vorher Orange: "#ff7a00"
+RAND_FARBE = "#1f6fe5"   # Farbe des Rahmens (Blau). Früher: Grün "#0b3d2e", Orange "#ff7a00"
 
 # Kleines Schild "Black Friday Angebote" oben links auf der Karte (nach der Aktion auf False).
-BLACK_FRIDAY_SCHILD = True
+BLACK_FRIDAY_SCHILD = False
 BLACK_FRIDAY_TEXT = "Black Friday Angebote"
 
 # Logo als Wasserzeichen in der Mitte der Karte (Datei logo.png liegt neben bot.py).
