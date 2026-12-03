@@ -79,8 +79,8 @@ KEYWORDS = [
     "Autozubehör", "Reifen", "Felgen", "Werkzeugset", "Akkuschrauber", "Gartenschlauch", "Enteiser", 
     "Leiter", "Bohrer Set", "Winterreifen", "Allwetterreifen", "Tesla", "Teslazubehör", "Festool", "Makita", "Metabo", 
     # Spielzeug, Kinder & Haustier
-    "Lego", "Puzzle", "Brettspiel", "Kuscheltier", "Hundefutter", "Pelikan", "Buntstifte", "Malkasten", 
-    "Katzenspielzeug", "Kinderbuch", "Playmobil", "barbie", "Babyzubehör", "Gesellschaftsspiele", 
+    "Lego", "Puzzle", "Brettspiel", "Kuscheltier", "Babyspielzeug", "Pelikan", "Buntstifte", "Malkasten", 
+    "Katzenspielzeug", "Kinderbuch", "Playmobil", "Barbie", "Babyzubehör", "Cindy", "Gesellschaftsspiele", 
     # Lebensmittel & Getränke
     "Kaffee Bohnen", "Tee", "Schokolade", "Nüsse", "Proteinriegel",
     "Olivenöl", "Gewürze", "Süßigkeiten", "chips", 
@@ -107,7 +107,7 @@ MAX_POSTS_PER_RUN = 12     # Ziel: so viele Posts pro Durchlauf (= pro Stunde)
 MAX_SEARCHES_PER_RUN = 100  # Sicherung: so viele Amazon-Suchen höchstens pro Durchlauf
 MAX_PAGES_PER_KEYWORD = 8  # so viele Ergebnisseiten (je 10 Treffer) pro Suchbegriff
 PAGE_COOLDOWN_HOURS = 6    # Seiten ohne neue Deals werden so lange übersprungen
-REPOST_AFTER_DAYS = 7      # gleiches Produkt frühestens nach so vielen Tagen
+REPOST_AFTER_DAYS = 9      # gleiches Produkt frühestens nach so vielen Tagen
 PAUSE_BETWEEN_SEARCHES = 3   # Sekunden (die Bibliothek bremst zusätzlich auf 1 Anfrage/Sek.)
 
 # Uhrzeiten: Der Bot sendet nur in diesem Zeitfenster (volle Stunden, 24-Stunden-Format).
