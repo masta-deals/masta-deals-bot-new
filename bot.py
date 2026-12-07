@@ -47,7 +47,7 @@ POST_STYLE = "karte"
 # Black Friday Weeks: orange Umrandung um die Karte.
 # Aus- und anschalten: True = mit grünem Rahmen, False = normaler grauer Rand
 BLACK_FRIDAY_RAND = True
-RAND_FARBE = "#6a2fb5"   # Farbe des Rahmens (Blau). Früher: Grün "#0b3d2e", Orange "#ff7a00"
+RAND_FARBE = "pink"   # Farbe des Rahmens (Blau). Früher: Grün "#0b3d2e", Orange "#ff7a00"
 
 # Kleines Schild "Black Friday Angebote" oben links auf der Karte (nach der Aktion auf False).
 BLACK_FRIDAY_SCHILD = False
