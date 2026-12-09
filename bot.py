@@ -70,7 +70,7 @@ FARBEN = {
     "silber": "#b8bec8",
     "schwarz": "#111111",
 }
-RAND_FARBE = "hellgruen"  # Name aus der Liste oben oder eigener Code
+RAND_FARBE = "limette"  # Name aus der Liste oben oder eigener Code
 
 
 def _rand_farbe() -> str:
