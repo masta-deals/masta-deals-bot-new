@@ -47,7 +47,43 @@ POST_STYLE = "karte"
 # Black Friday Weeks: orange Umrandung um die Karte.
 # Aus- und anschalten: True = mit grünem Rahmen, False = normaler grauer Rand
 BLACK_FRIDAY_RAND = True
-RAND_FARBE = "#2bb34a"   # Farbe des Rahmens (Blau). Früher: Grün "#0b3d2e", Orange "#ff7a00"
+# Farben für den Rahmen: einfach einen Namen aus dieser Liste bei RAND_FARBE eintragen,
+# zum Beispiel RAND_FARBE = "pink". Oder direkt einen eigenen Farbcode wie "#12ab34".
+FARBEN = {
+    "blau": "#1f6fe5",
+    "hellblau": "#4db3ff",
+    "marineblau": "#0d2b6b",
+    "tuerkis": "#12b5b0",
+    "gruen": "#0b3d2e",
+    "hellgruen": "#2bb34a",
+    "limette": "#9ad100",
+    "gelb": "#ffc800",
+    "gold": "#d4a017",
+    "orange": "#ff7a00",
+    "rot": "#d62828",
+    "dunkelrot": "#8b1a1a",
+    "pink": "#ff3d8b",
+    "magenta": "#c2188f",
+    "lila": "#6a2fb5",
+    "braun": "#7a4a21",
+    "grau": "#6b7280",
+    "silber": "#b8bec8",
+    "schwarz": "#111111",
+}
+RAND_FARBE = "hellgruen"  # Name aus der Liste oben oder eigener Code
+
+
+def _rand_farbe() -> str:
+    """Gibt den Farbcode des Rahmens zurück. Bei einem Tippfehler wird Blau genommen, damit nie etwas ausfällt."""
+    wert = str(RAND_FARBE).strip().lower()
+    wert = FARBEN.get(wert, wert)
+    if len(wert) == 7 and wert.startswith("#"):
+        try:
+            int(wert[1:], 16)
+            return wert
+        except ValueError:
+            pass
+    return FARBEN["blau"]
 
 # Kleines Schild "Black Friday Angebote" oben links auf der Karte (nach der Aktion auf False).
 BLACK_FRIDAY_SCHILD = False
@@ -352,7 +388,7 @@ def make_card(deal: dict) -> bytes | None:
             d.line((x, mid, x + f_old.getlength(old_text), mid), fill="#777777", width=2)
 
         if BLACK_FRIDAY_RAND:
-            d.rectangle((0, 0, CARD_W - 1, CARD_H - 1), outline=RAND_FARBE, width=14)
+            d.rectangle((0, 0, CARD_W - 1, CARD_H - 1), outline=_rand_farbe(), width=14)
         else:
             d.rectangle((0, 0, CARD_W - 1, CARD_H - 1), outline="#dddddd", width=2)
         out = io.BytesIO()
