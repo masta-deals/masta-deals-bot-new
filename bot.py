@@ -49,6 +49,7 @@ POST_STYLE = "karte"
 BLACK_FRIDAY_RAND = True
 # Farben für den Rahmen: einfach einen Namen aus dieser Liste bei RAND_FARBE eintragen,
 # zum Beispiel RAND_FARBE = "pink". Oder direkt einen eigenen Farbcode wie "#12ab34".
+# Ganz bunt: RAND_FARBE = "regenbogen" (Farbverlauf einmal rund um die Karte).
 FARBEN = {
     "blau": "#1f6fe5",
     "hellblau": "#4db3ff",
@@ -71,6 +72,31 @@ FARBEN = {
     "schwarz": "#111111",
 }
 RAND_FARBE = "gold"  # Name aus der Liste oben oder eigener Code
+
+
+_REGENBOGEN_CACHE: dict = {}
+
+
+def _regenbogen_rand(card) -> None:
+    """Malt einen Regenbogen-Rahmen: die Farbe wandert einmal rund um die Karte."""
+    import colorsys
+    import math
+
+    w, h = card.size
+    breite = 14
+    if "bild" not in _REGENBOGEN_CACHE:
+        bild = Image.new("RGB", (w, h))
+        px = bild.load()
+        cx, cy = w / 2, h / 2
+        for y in range(h):
+            for x in range(w):
+                winkel = (math.atan2(y - cy, x - cx) / (2 * math.pi)) % 1.0
+                r, g, b = colorsys.hsv_to_rgb(winkel, 0.9, 0.95)
+                px[x, y] = (int(r * 255), int(g * 255), int(b * 255))
+        _REGENBOGEN_CACHE["bild"] = bild
+    maske = Image.new("L", (w, h), 255)
+    ImageDraw.Draw(maske).rectangle((breite, breite, w - 1 - breite, h - 1 - breite), fill=0)
+    card.paste(_REGENBOGEN_CACHE["bild"], (0, 0), maske)
 
 
 def _rand_farbe() -> str:
@@ -388,7 +414,10 @@ def make_card(deal: dict) -> bytes | None:
             d.line((x, mid, x + f_old.getlength(old_text), mid), fill="#777777", width=2)
 
         if BLACK_FRIDAY_RAND:
-            d.rectangle((0, 0, CARD_W - 1, CARD_H - 1), outline=_rand_farbe(), width=14)
+            if str(RAND_FARBE).strip().lower() in ("regenbogen", "rainbow"):
+                _regenbogen_rand(card)
+            else:
+                d.rectangle((0, 0, CARD_W - 1, CARD_H - 1), outline=_rand_farbe(), width=14)
         else:
             d.rectangle((0, 0, CARD_W - 1, CARD_H - 1), outline="#dddddd", width=2)
         out = io.BytesIO()
