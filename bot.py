@@ -71,7 +71,7 @@ FARBEN = {
     "silber": "#b8bec8",
     "schwarz": "#111111",
 }
-RAND_FARBE = "gold"  # Name aus der Liste oben oder eigener Code
+RAND_FARBE = "regenbogen"  # Name aus der Liste oben oder eigener Code
 
 
 _REGENBOGEN_CACHE: dict = {}
