@@ -153,15 +153,15 @@ KEYWORDS = [
     # Angebote
     "Halloween", "Kostüme", "Makita", "Werkzeug", "Fiskars", "samsung", 
     # Alkohol
-    "Gin", "Wein", "Whisky",
+    "Gin", "Wein", "Whisky","Bier",
     # Weihnachten
     "Angebote", "Tannenbaum", "Kugeln", "Adventskalender", "Lametta", "Geschenke", "Weihnachtsspielzeug", "weihnachten", "Kinderspielzeug", 
     # Hobby
-    "Angeln", "Fischen", "Angelruten", "Köder", "Darts", "Billiard", "Bogenschießen", "Reiten", "Schwimmen", "Rally", 
+    "Angeln", "Fischen", "Angelruten", "Köder", "Darts", "Billiard", "Snowboard", "Bogenschießen", "Reiten", "Schwimmen", "Rally", "ski", 
     # Prime
     "Serien", 
     # Möbel
-    "Furnier", "Holzbrett", "Schneidebrett", "Bastelholz", "Basteln", "Games", "GTA6", "Playstation", 
+    "Furnier", "Holzbrett", "Schneidebrett", "Bastelholz", "Basteln", "Games", "GTA6", "Playstation", "Xbox", "Nintendo", "Konsole", 
 ]
 MIN_DISCOUNT = 25          # nur Angebote mit mindestens so viel Prozent Rabatt
 MIN_PRICE = 5.0            # Euro, darunter wird ignoriert
