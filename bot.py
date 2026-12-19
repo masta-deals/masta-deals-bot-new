@@ -162,8 +162,10 @@ KEYWORDS = [
     "Serien", 
     # Möbel
     "Furnier", "Holzbrett", "Schneidebrett", "Bastelholz", "Basteln", "Games", "GTA6", "Playstation", "Xbox", "Nintendo", "Konsole", 
+    # Musikinstrumente
+    "Violine", "Gitarre", "Akkordeon", "Keyboard", "Geige", "Flöte", "Mundharmonika", "Notenständer", 
 ]
-MIN_DISCOUNT = 25          # nur Angebote mit mindestens so viel Prozent Rabatt
+MIN_DISCOUNT = 20          # nur Angebote mit mindestens so viel Prozent Rabatt
 MIN_PRICE = 5.0            # Euro, darunter wird ignoriert
 MAX_POSTS_PER_RUN = 12     # Ziel: so viele Posts pro Durchlauf (= pro Stunde)
 MAX_SEARCHES_PER_RUN = 100  # Sicherung: so viele Amazon-Suchen höchstens pro Durchlauf
