@@ -50,6 +50,7 @@ BLACK_FRIDAY_RAND = True
 # Farben für den Rahmen: einfach einen Namen aus dieser Liste bei RAND_FARBE eintragen,
 # zum Beispiel RAND_FARBE = "pink". Oder direkt einen eigenen Farbcode wie "#12ab34".
 # Ganz bunt: RAND_FARBE = "regenbogen" (Farbverlauf einmal rund um die Karte).
+# Festlich: RAND_FARBE = "weihnachten" (Tannenzweige mit bunten Lichtern und Weihnachtskugeln).
 FARBEN = {
     "blau": "#1f6fe5",
     "hellblau": "#4db3ff",
@@ -71,7 +72,7 @@ FARBEN = {
     "silber": "#b8bec8",
     "schwarz": "#111111",
 }
-RAND_FARBE = "regenbogen"  # Name aus der Liste oben oder eigener Code
+RAND_FARBE = "weihnachten"  # Name aus der Liste oben, "regenbogen", "weihnachten" oder eigener Code
 
 
 _REGENBOGEN_CACHE: dict = {}
@@ -97,6 +98,84 @@ def _regenbogen_rand(card) -> None:
     maske = Image.new("L", (w, h), 255)
     ImageDraw.Draw(maske).rectangle((breite, breite, w - 1 - breite, h - 1 - breite), fill=0)
     card.paste(_REGENBOGEN_CACHE["bild"], (0, 0), maske)
+
+
+def _weihnachts_rand(card) -> None:
+    """Weihnachtsrand: Tannengirlande mit bunten Lichtern und roten Kugeln in den Ecken."""
+    import math
+
+    S = 2  # doppelt so groß zeichnen, danach verkleinern: glatte Kanten
+    w, h = card.size
+    ov = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+    g = ImageDraw.Draw(ov)
+    rnd = random.Random(24)  # immer dasselbe Muster, Karten sehen einheitlich aus
+
+    band = 13
+    gruen_dunkel, gruen_mittel, gruen_hell = "#0f4d2a", "#1d7a3e", "#35a357"
+
+    # 1) Dunkelgrünes Band rundherum
+    g.rectangle((0, 0, w * S - 1, h * S - 1), outline=gruen_dunkel, width=band * S)
+
+    # 2) Tannenzweige: kurze Nadeln, die schräg nach innen zeigen
+    def nadeln(x, y, nx, ny, laenge):
+        for winkel in (-48, -24, 0, 24, 48):
+            a = math.radians(winkel)
+            dx = nx * math.cos(a) - ny * math.sin(a)
+            dy = nx * math.sin(a) + ny * math.cos(a)
+            l = laenge * (1.0 - abs(winkel) / 140) * rnd.uniform(0.85, 1.1)
+            farbe = rnd.choice((gruen_mittel, gruen_hell, gruen_mittel, gruen_dunkel))
+            g.line((x * S, y * S, (x + dx * l) * S, (y + dy * l) * S), fill=farbe, width=int(3.2 * S))
+
+    schritt = 17
+    mitte = band - 3
+    for x in range(10, w - 6, schritt):
+        nadeln(x, mitte, 0, 1, 15)               # oben, Nadeln zeigen nach unten
+        nadeln(x + 8, h - mitte, 0, -1, 15)      # unten
+    for y in range(10, h - 6, schritt):
+        nadeln(mitte, y, 1, 0, 15)               # links
+        nadeln(w - mitte, y + 8, -1, 0, 15)      # rechts
+
+    # 3) Lichterkette: bunte Lämpchen mit weichem Schein
+    farben = ["#ff3b30", "#ffd60a", "#34c759", "#0a84ff", "#ff2d92", "#ff9f0a"]
+    lichter = []
+    pos = 38
+    i = 0
+    while pos < w - 30:
+        lichter.append((pos, 5.5, farben[i % len(farben)]))
+        lichter.append((w - pos, h - 5.5, farben[(i + 3) % len(farben)]))
+        pos += 46
+        i += 1
+    pos = 38
+    i = 0
+    while pos < h - 30:
+        lichter.append((5.5, pos, farben[(i + 2) % len(farben)]))
+        lichter.append((w - 5.5, h - pos, farben[(i + 5) % len(farben)]))
+        pos += 46
+        i += 1
+    for x, y, farbe in lichter:
+        for r, a in ((11, 60), (8.5, 90)):
+            rgb = tuple(int(farbe[k:k + 2], 16) for k in (1, 3, 5))
+            g.ellipse(((x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S), fill=rgb + (a,))
+        g.ellipse(((x - 5) * S, (y - 5) * S, (x + 5) * S, (y + 5) * S), fill=farbe)
+        g.ellipse(((x - 2.8) * S, (y - 3.6) * S, (x - 0.6) * S, (y - 1.4) * S), fill="#ffffffcc")
+
+    # 4) Rote Beeren zwischen den Zweigen
+    for x in range(52, w - 40, 138):
+        for (bx, by) in ((x, 9), (w - x, h - 9)):
+            for dx, dy in ((0, 0), (5, 2), (2, 6)):
+                g.ellipse(((bx + dx - 3) * S, (by + dy - 3) * S, (bx + dx + 3) * S, (by + dy + 3) * S), fill="#c1121f")
+
+    # 5) Weihnachtskugeln in den Ecken (rot, gold-Kappe, Glanzpunkt)
+    for cx, cy in ((24, 24), (w - 24, 24), (24, h - 24), (w - 24, h - 24)):
+        r = 19
+        g.rectangle(((cx - 5) * S, (cy - r - 7) * S, (cx + 5) * S, (cy - r + 2) * S), fill="#d4a017")
+        g.ellipse(((cx - 3) * S, (cy - r - 12) * S, (cx + 3) * S, (cy - r - 6) * S), outline="#d4a017", width=2 * S)
+        g.ellipse(((cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S), fill="#d62828", outline="#8b1a1a", width=2 * S)
+        g.arc(((cx - r + 5) * S, (cy - r + 5) * S, (cx + r - 5) * S, (cy + r - 5) * S), 200, 290, fill="#ffd60a", width=2 * S)
+        g.ellipse(((cx - 10) * S, (cy - 11) * S, (cx - 4) * S, (cy - 5) * S), fill="#ffffffd0")
+
+    klein = ov.resize((w, h), Image.LANCZOS)
+    card.paste(klein.convert("RGB"), (0, 0), klein.getchannel("A"))
 
 
 def _rand_farbe() -> str:
@@ -418,6 +497,8 @@ def make_card(deal: dict) -> bytes | None:
         if BLACK_FRIDAY_RAND:
             if str(RAND_FARBE).strip().lower() in ("regenbogen", "rainbow"):
                 _regenbogen_rand(card)
+            elif str(RAND_FARBE).strip().lower() in ("weihnachten", "weihnacht", "christmas"):
+                _weihnachts_rand(card)
             else:
                 d.rectangle((0, 0, CARD_W - 1, CARD_H - 1), outline=_rand_farbe(), width=14)
         else:
