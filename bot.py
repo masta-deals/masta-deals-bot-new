@@ -275,7 +275,7 @@ LOG_FILE = Path(__file__).with_name("bot.log")
 
 DISCLOSURE = "Als Amazon-Partner verdiene ich an qualifizierten Verkäufen."
 PRICE_NOTE = "Preis kann sich inzwischen geändert haben."
-FOOTER = "🤝🏻 Smiley bei Kauf oder Weiterempfehlung"
+FOOTER = "⬇️ Deal an Freunde senden"
 
 
 # ----------------------------------------------------------------------
@@ -371,7 +371,7 @@ CARD_W, CARD_H = 1000, 340
 
 
 def format_caption(deal: dict) -> str:
-    """Text unter der Karte: nur Link und Smiley-Zeile."""
+    """Text unter der Karte: nur Link und Fußzeile."""
     return "\n".join([f"👉 {deal['link']}", "", FOOTER])
 
 
