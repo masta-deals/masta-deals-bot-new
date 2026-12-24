@@ -214,7 +214,7 @@ KEYWORDS = [
     "Thermosflasche", "Wasserkocher", "Putzmittel", "Wäscheständer", "Kissen", "Möbel", "couch", "Regal",
     "Decke Kuschel", "Müllsäcke", "Mülleimer", "Aufbewahrungsbox", "waschpulver", "dr.oetker", 
     # Mode
-    "Winterjacke", "Sneaker", "Jeans", "Pullover", "Socken", "flexfit", 
+    "Winterjacke", "Sneaker", "Jeans", "Pullover", "Socken", "flexfit", "k-swiss", 
     "Unterwäsche", "Rucksack", "Handtasche", "Mütze", "Schal", "Sportjacke", "Tanga", "Slip", "Strapsen", 
     "Gürtel", "Sonnenbrille", "Jugendkleidung", "baggyjeans", "Winterklamotten",
     # Beauty & Gesundheit
