@@ -52,6 +52,7 @@ BLACK_FRIDAY_RAND = True
 # Ganz bunt: RAND_FARBE = "regenbogen" (Farbverlauf einmal rund um die Karte).
 # Festlich: RAND_FARBE = "weihnachten" (Tannenzweige mit bunten Lichtern und Weihnachtskugeln).
 # Festlich, dünner: RAND_FARBE = "weihnachten2" (schmalere Girlande, verdeckt weniger vom Bild).
+# Silvester: RAND_FARBE = "silvester" (Konfetti, Sterne und kleine Feuerwerke in den Ecken).
 FARBEN = {
     "blau": "#1f6fe5",
     "hellblau": "#4db3ff",
@@ -73,7 +74,7 @@ FARBEN = {
     "silber": "#b8bec8",
     "schwarz": "#111111",
 }
-RAND_FARBE = "weihnachten2"  # Name aus der Liste oben, "regenbogen", "weihnachten", "weihnachten2" oder eigener Code
+RAND_FARBE = "silvester"  # Name aus der Liste oben, "regenbogen", "weihnachten", "weihnachten2", "silvester" oder eigener Code
 
 
 _REGENBOGEN_CACHE: dict = {}
@@ -179,6 +180,84 @@ def _weihnachts_rand(card, duenn: bool = False) -> None:
         g.ellipse(((cx - r) * S, (cy - r) * S, (cx + r) * S, (cy + r) * S), fill="#d62828", outline="#8b1a1a", width=2 * S)
         g.arc(((cx - r + 5) * S, (cy - r + 5) * S, (cx + r - 5) * S, (cy + r - 5) * S), 200, 290, fill="#ffd60a", width=2 * S)
         g.ellipse(((cx - r * 0.55) * S, (cy - r * 0.6) * S, (cx - r * 0.2) * S, (cy - r * 0.25) * S), fill="#ffffffd0")
+
+    klein = ov.resize((w, h), Image.LANCZOS)
+    card.paste(klein.convert("RGB"), (0, 0), klein.getchannel("A"))
+
+
+def _silvester_rand(card) -> None:
+    """Silvesterrand: nachtblaues Band mit Gold, Konfetti, Funkelsternen und kleinen Feuerwerken in den Ecken."""
+    import math
+
+    S = 2
+    w, h = card.size
+    ov = Image.new("RGBA", (w * S, h * S), (0, 0, 0, 0))
+    g = ImageDraw.Draw(ov)
+    rnd = random.Random(31)
+
+    band = 10
+    # 1) Nachtblaues Band mit feiner goldener Innenlinie
+    g.rectangle((0, 0, w * S - 1, h * S - 1), outline="#0a1233", width=band * S)
+    g.rectangle(((band - 1) * S, (band - 1) * S, (w - band) * S, (h - band) * S), outline="#e0b33a", width=int(1.6 * S))
+
+    def im_band():
+        """Zufallspunkt im Band, leicht nach innen versetzt."""
+        seite = rnd.choice("otul" + "otul" + "r")
+        t = rnd.random()
+        tief = rnd.uniform(1, 14)
+        if seite == "o":
+            return t * w, tief
+        if seite == "u":
+            return t * w, h - tief
+        if seite == "l":
+            return tief, t * h
+        return w - tief, t * h
+
+    # 2) Konfetti: kleine gedrehte Plättchen und Punkte
+    farben = ["#ffd24a", "#c9d1dc", "#ff4fa3", "#35d0ff", "#9b5cff", "#ffffff", "#ff8a3d"]
+    for _ in range(190):
+        x, y = im_band()
+        farbe = rnd.choice(farben)
+        if rnd.random() < 0.35:
+            r = rnd.uniform(1.6, 2.6)
+            g.ellipse(((x - r) * S, (y - r) * S, (x + r) * S, (y + r) * S), fill=farbe)
+        else:
+            a = rnd.uniform(0, math.pi)
+            lw, lh = rnd.uniform(2.5, 4.5), rnd.uniform(1.2, 2.0)
+            pts = []
+            for dx, dy in ((-lw, -lh), (lw, -lh), (lw, lh), (-lw, lh)):
+                pts.append(((x + dx * math.cos(a) - dy * math.sin(a)) * S, (y + dx * math.sin(a) + dy * math.cos(a)) * S))
+            g.polygon(pts, fill=farbe)
+
+    # 3) Funkelsterne (vierzackig) entlang des Bandes
+    def stern(x, y, r, farbe):
+        d = r * 0.28
+        pts = [(x, y - r), (x + d, y - d), (x + r, y), (x + d, y + d), (x, y + r), (x - d, y + d), (x - r, y), (x - d, y - d)]
+        g.polygon([(px * S, py * S) for px, py in pts], fill=farbe)
+
+    for x in range(70, w - 50, 96):
+        stern(x, 5, 6, "#fff3b0")
+        stern(w - x, h - 5, 6, "#ffffff")
+    for y in range(60, h - 40, 96):
+        stern(5, y, 6, "#ffffff")
+        stern(w - 5, h - y, 6, "#fff3b0")
+
+    # 4) Kleine Feuerwerke in den Ecken
+    def feuerwerk(cx, cy, farbe, farbe2):
+        for k in range(14):
+            a = 2 * math.pi * k / 14
+            l1, l2 = 9, 22 if k % 2 == 0 else 16
+            g.line(((cx + math.cos(a) * l1) * S, (cy + math.sin(a) * l1) * S,
+                    (cx + math.cos(a) * l2) * S, (cy + math.sin(a) * l2) * S), fill=farbe, width=int(2.0 * S))
+            r = 2.3
+            ex, ey = cx + math.cos(a) * (l2 + 3), cy + math.sin(a) * (l2 + 3)
+            g.ellipse(((ex - r) * S, (ey - r) * S, (ex + r) * S, (ey + r) * S), fill=farbe2)
+        g.ellipse(((cx - 4) * S, (cy - 4) * S, (cx + 4) * S, (cy + 4) * S), fill="#ffffff")
+
+    feuerwerk(24, 24, "#ff4fa3", "#ffd24a")
+    feuerwerk(w - 24, 24, "#35d0ff", "#ffffff")
+    feuerwerk(24, h - 24, "#ffd24a", "#ff8a3d")
+    feuerwerk(w - 24, h - 24, "#9b5cff", "#35d0ff")
 
     klein = ov.resize((w, h), Image.LANCZOS)
     card.paste(klein.convert("RGB"), (0, 0), klein.getchannel("A"))
@@ -505,6 +584,8 @@ def make_card(deal: dict) -> bytes | None:
                 _regenbogen_rand(card)
             elif str(RAND_FARBE).strip().lower() in ("weihnachten", "weihnacht", "christmas"):
                 _weihnachts_rand(card)
+            elif str(RAND_FARBE).strip().lower() in ("silvester", "neujahr", "newyear"):
+                _silvester_rand(card)
             elif str(RAND_FARBE).strip().lower() in ("weihnachten2", "weihnachten-duenn", "christmas2"):
                 _weihnachts_rand(card, duenn=True)
             else:
