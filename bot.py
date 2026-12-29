@@ -288,7 +288,7 @@ LOGO_DECKKRAFT = 0.25   # 0 = unsichtbar, 1 = voll sichtbar
 # oder ergänzen. Der Bot mischt sie bei jedem Lauf neu durch.
 KEYWORDS = [
     # Haushalt & Küche
-    "Pfanne", "Küchenmesser", "Bettwäsche", "Staubsauger", "Kaffeemaschine",
+    "Pfanne", "Küchenmesser", "Bettwäsche", "Staubsauger", "Kaffeemaschine","Matratze",
     "Vorratsdosen", "Handtücher", "Topfset", "Backform", "Brotbox",
     "Thermosflasche", "Wasserkocher", "Putzmittel", "Wäscheständer", "Kissen", "Möbel", "couch", "Regal",
     "Decke Kuschel", "Müllsäcke", "Mülleimer", "Aufbewahrungsbox", "waschpulver", "dr.oetker", 
