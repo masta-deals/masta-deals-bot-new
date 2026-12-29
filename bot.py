@@ -315,7 +315,7 @@ KEYWORDS = [
     # Kostüme
     "Halloween", "Fasching",
     # Angebote
-    "Halloween", "Kostüme", "Makita", "Werkzeug", "Fiskars", "samsung", 
+    "Halloween", "Kostüme", "Makita", "Werkzeug", "Fiskars", "samsung", "Feuerwerk", "Böller", 
     # Alkohol
     "Gin", "Wein", "Whisky","Bier",
     # Weihnachten
