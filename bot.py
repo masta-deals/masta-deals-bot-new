@@ -291,7 +291,7 @@ KEYWORDS = [
     "Pfanne", "Küchenmesser", "Bettwäsche", "Staubsauger", "Kaffeemaschine","Matratze",
     "Vorratsdosen", "Handtücher", "Topfset", "Backform", "Brotbox",
     "Thermosflasche", "Wasserkocher", "Putzmittel", "Wäscheständer", "Kissen", "Möbel", "couch", "Regal",
-    "Decke Kuschel", "Müllsäcke", "Mülleimer", "Aufbewahrungsbox", "waschpulver", "dr.oetker", 
+    "Decke Kuschel", "Müllsäcke", "Mülleimer", "Aufbewahrungsbox", "waschpulver", "dr.oetker", "willowtree", 
     # Mode
     "Winterjacke", "Sneaker", "Jeans", "Pullover", "Socken", "flexfit", "k-swiss", 
     "Unterwäsche", "Rucksack", "Handtasche", "Mütze", "Schal", "Sportjacke", "Tanga", "Slip", "Strapsen", 
